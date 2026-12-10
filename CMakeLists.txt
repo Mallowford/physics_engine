@@ -15,9 +15,14 @@ include(${CMAKE_CURRENT_BINARY_DIR}/cmake/CPM.cmake)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 
 CPMFindPackage(
-  NAME           SDL3
-  GIT_TAG        release-3.4.0
-  GIT_REPOSITORY "https://github.com/libsdl-org/SDL"
+  NAME           SFML3
+  GIT_TAG        3.1.0
+  GIT_REPOSITORY "https://github.com/SFML/SFML"
+)
+CPMFindPackage(
+  NAME           raylib
+  GIT_TAG        5.0
+  GIT_REPOSITORY "https://github.com/raysan5/raylib"
 )
 
 set(EXE_NAME "engine.o")
@@ -27,4 +32,6 @@ add_executable(
     ${SOURCES}
 )
 
-target_link_libraries(${EXE_NAME} SDL3::SDL3)
+target_link_libraries(${EXE_NAME} PRIVATE 
+  SFML::Graphics
+  raylib)

@@ -25,6 +25,6 @@ class EntityManager {
     public:
         std::vector<std::unique_ptr<Entity>> list;
         unsigned int add_entity();
-        bool remove_entity(unsigned int id);
+        unsigned int remove_entity(unsigned int id);
         // void add_component(unsigned int id, )
 };
