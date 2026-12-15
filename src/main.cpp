@@ -1,6 +1,3 @@
-#include <iostream>
-#include <thread>
-#include <chrono>
 #include <SDL3/SDL.h>
 #include "../header/imgui/imgui.h"
 #include "../header/imgui/backends/imgui_impl_sdl3.h"
