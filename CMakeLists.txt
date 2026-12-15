@@ -21,9 +21,23 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/CMake")
 
 
 CPMFindPackage(
-  NAME           SDL3
-  GIT_TAG        release-3.4.0
-  GIT_REPOSITORY "https://github.com/libsdl-org/SDL"
+  NAME           SFML3
+  GIT_TAG        3.1.0
+  GIT_REPOSITORY "https://github.com/SFML/SFML"
+)
+CPMFindPackage(
+  NAME           imgui
+  GIT_TAG        v1.91.9-docking
+  GIT_REPOSITORY "https://github.com/ocornut/imgui"
+  DOWNLOAD_ONLY YES
+)
+CPMFindPackage(
+  NAME           imgui-sfml
+  GIT_TAG        v3.0
+  GIT_REPOSITORY "https://github.com/SFML/imgui-sfml"
+  OPTIONS
+    "IMGUI_DIR ${imgui_SOURCE_DIR}"
+    "IMGUI_SFML_FIND_SFML OFF"
 )
 
 set(EXE_NAME "engine.o")
@@ -34,5 +48,6 @@ add_executable(
 )
 
 target_link_libraries(${EXE_NAME} PRIVATE 
-  SDL3::SDL3
+  SFML::Graphics
+  ImGui-SFML::ImGui-SFML
 )
