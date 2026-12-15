@@ -25,13 +25,33 @@ CPMFindPackage(
   GIT_TAG        release-3.4.0
   GIT_REPOSITORY "https://github.com/libsdl-org/SDL"
 )
+CPMFindPackage(
+  NAME           imgui
+  GIT_TAG        v1.93.1-docking
+  GIT_REPOSITORY "https://github.com/ocornut/imgui"
+  DOWNLOAD_ONLY YES
+)
 
 set(EXE_NAME "engine.o")
 file(GLOB_RECURSE SOURCES "src/*.cpp")
+file(GLOB IMGUI_SOURCES "${imgui_SOURCE_DIR}/*.cpp")
+# file(GLOB IMGUI_BACKENDS "${imgui_SOURCE_DIR}/backends/*.cpp")
 add_executable(
     ${EXE_NAME}
     ${SOURCES}
+    ${IMGUI_SOURCES}
+    # ${IMGUI_BACKENDS}
+    # Main Backend
+    ${imgui_SOURCE_DIR}/backends/imgui_impl_sdl3.cpp
+    ${imgui_SOURCE_DIR}/backends/imgui_impl_sdlgpu3.cpp
+    # Could use sdlrenderer3 if no gpu usage
 )
+
+target_include_directories(${EXE_NAME} PRIVATE
+  ${imgui_SOURCE_DIR}
+  ${imgui_SOURCE_DIR}/backends
+)
+
 
 target_link_libraries(${EXE_NAME} PRIVATE 
   SDL3::SDL3

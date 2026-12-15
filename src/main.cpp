@@ -1,9 +1,8 @@
+#include <cstdio>
 #include <SDL3/SDL.h>
-#include "../header/imgui/imgui.h"
-#include "../header/imgui/backends/imgui_impl_sdl3.h"
-#include "../header/imgui/backends/imgui_impl_sdlgpu3.h"
-
-namespace chrono = std::chrono;
+#include "imgui.h"
+#include "imgui_impl_sdl3.h"
+#include "imgui_impl_sdlgpu3.h"
 
 int main() {
     // Setup SDL
